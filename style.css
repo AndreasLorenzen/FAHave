@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: Arial, sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #4e7d5a;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), #4e7d5a 100%),
+                url('pexels-shvetsa-5027619.jpg') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    gap: 20px;
+    min-height: 300px;
+}
+
+.logo img {
+    height: 200px;
+    width: auto;
+    max-width: 90%;
+    border-radius: 8px;
+    box-shadow: 0 10px 12px rgba(0, 0, 0, 0.5);
+}
+
+.title-box {
+    background-color: rgba(106, 159, 111, 0.7);
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    max-width: 900px;
+    width: 95%;
+    text-align: center;
+}
+
+.shiny-gold {
+    background: linear-gradient(45deg, #d4af37, #f5e28c, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    font-size: 2.8rem;
+    line-height: 1.2;
+}
+
+.content {
+    background-color: #4e7d5a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 30px;
+    flex-grow: 1;
+}
+
+.text-box {
+    background-color: white;
+    max-width: 900px;
+    width: 95%;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.text-box ul {
+    margin-left: 25px;
+    padding-left: 0;
+    list-style-type: disc;
+}
+
+.text-box p {
+    margin-bottom: 15px;
+}
+
+.side-box {
+    max-width: 900px;
+    width: 95%;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color: black;
+}
+
+.info-box {
+    background-color: white;
+    color: black;
+    padding: 30px 20px;
+    border-radius: 6px;
+    font-size: 0.95rem; /* Standard font-size for info-box */
+    text-align: left;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    line-height: 1.4;
+}
+
+/* Styling for teksten i info-box */
+.info-box p {
+    margin: 0;
+    line-height: 1.4;
+    color: black;
+}
+
+/* Styling for link-containeren */
+.insta-link {
+    white-space: nowrap;
+    margin-left: 0;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+/* Styling af linket i info-box - Baseline for større skærme */
+.insta-link a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2em; /* Forbliver 1.2em for større skærme (gange 0.95rem eller 1rem) */
+}
+
+.insta-link a:hover {
+    color: #4e7d5a;
+    text-decoration: underline;
+}
+
+
+/* Footer Styling */
+footer {
+    background-color: #2e4d35;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column; /* Standard er kolonne-layout for mindre skærme */
+    align-items: center; /* Centrerer indholdet horisontalt */
+    gap: 8px; /* Standard mellemrum mellem elementer */
+}
+
+.footer-content p {
+    margin: 0; /* Fjern standard margin for p-tags i footeren */
+    font-size: 0.95rem;
+}
+
+/* Ny container for kontaktinformationer */
+.contact-info-container {
+    display: flex;
+    flex-direction: column; /* Standard til kolonne-layout på mobil */
+    width: 100%; /* Fylder hele bredden */
+    max-width: 600px; /* Begrænser bredden for pænhed på større skærme */
+    gap: 15px; /* Mellemrum mellem de to kolonner på mobil */
+    text-align: center; /* Centrerer teksten i hver kolonne på mobil */
+    margin: 15px 0; /* Lidt afstand til containeren */
+}
+
+.contact-column {
+    flex: 1; /* Gør at kolonnerne fylder lige meget */
+    /* text-align vil blive styret af forælderen (contact-info-container) på mobil */
+}
+
+
+/* --- Responsive design via Media Queries --- */
+
+/* For små telefoner (mindre end 375px) */
+@media (max-width: 375px) {
+    .logo img {
+        height: 100px;
+    }
+    .shiny-gold {
+        font-size: 1.8rem;
+    }
+    .title-box, .text-box, .side-box {
+        padding: 15px;
+    }
+    .info-box {
+        padding: 20px;
+        font-size: 0.85rem; /* Standard info-box font for denne breakpoint */
+        align-items: flex-start;
+        text-align: left;
+        gap: 0;
+    }
+    .info-box p {
+        margin-bottom: 0;
+    }
+    .insta-link {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+    .insta-link a {
+        font-size: 1rem; /* Absolut størrelse for linket på de mindste skærme, ca 16px */
+    }
+    .text-box p, .text-box ul {
+        font-size: 0.9rem;
+    }
+
+    .footer-content {
+        gap: 5px; /* Mindre mellemrum i footeren på små skærme */
+    }
+
+    .contact-info-container {
+        gap: 10px; /* Mindre mellemrum mellem kontaktblokkene på små skærme */
+    }
+    .contact-column p {
+        font-size: 0.9rem; /* Juster tekststørrelse i footer på små skærme */
+    }
+}
+
+/* For mobiltelefoner (typisk op til 767px) */
+@media (max-width: 767px) {
+    .logo img {
+        height: 150px;
+    }
+    .shiny-gold {
+        font-size: 2.2rem;
+    }
+    .title-box, .text-box, .side-box {
+        width: 95%;
+        padding: 20px;
+    }
+    .info-box {
+        padding: 25px 20px;
+        font-size: 0.9rem; /* Standard info-box font for denne breakpoint */
+    }
+    .insta-link a {
+        font-size: 1.1rem; /* Absolut størrelse for linket på mobil, ca 17.6px */
+    }
+
+    .contact-info-container {
+        gap: 12px;
+    }
+    .contact-column p {
+        font-size: 0.92rem;
+    }
+}
+
+/* For tablets og små laptops (fra 768px til 1024px) */
+@media (min-width: 768px) {
+    .content {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 40px;
+        padding: 50px 30px;
+    }
+
+    .text-box {
+        flex: 3;
+        width: auto;
+        min-width: 450px;
+    }
+
+    .side-box {
+        flex: 1;
+        width: auto;
+        max-width: 300px;
+        min-width: 250px;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .shiny-gold {
+        font-size: 3rem;
+    }
+
+    .logo img {
+        height: 250px;
+    }
+
+    .info-box {
+        padding: 40px 25px;
+        font-size: 0.95rem; /* Standard info-box font for denne breakpoint */
+        flex-direction: column;
+        text-align: left;
+    }
+    .insta-link a {
+        font-size: 1.2em; /* Forbliver relativ til info-box font-size */
+    }
+
+    /* Footer tilpasning til tablet/desktop */
+    .footer-content {
+        align-items: center; /* Centrerer hele indholdet af footeren */
+        text-align: center; /* Sikrer at tekst centrerer hvis ikke i en column */
+    }
+
+    .contact-info-container {
+        flex-direction: row; /* Skifter til række-layout på større skærme */
+        justify-content: center; /* Centrerer de to kontaktkolonner */
+        width: 100%;
+        max-width: 700px; /* Kan justeres efter behov */
+        gap: 40px; /* Mellemrum mellem Fillip og Andreas informationer */
+    }
+
+    .contact-column {
+        text-align: center; /* Centrerer teksten inden i hver kolonne */
+    }
+
+    /* Skjul den skjulte p-tag på mobil, så den kun bruges til justering på desktop */
+    .contact-column p[style="visibility: hidden;"] {
+        display: none; /* Skjul helt på mobile skærme for at undgå unødvendig plads */
+    }
+}
+
+/* For større skærme (fra 1025px og op) */
+@media (min-width: 1025px) {
+    .hero {
+        padding: 40px;
+    }
+
+    .title-box {
+        padding: 50px;
+        width: 800px;
+    }
+
+    .shiny-gold {
+        font-size: 3.5rem;
+    }
+
+    .content {
+        gap: 50px;
+        padding: 60px 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .text-box {
+        padding: 35px;
+        font-size: 1.05rem;
+    }
+
+    .side-box {
+        padding: 25px;
+        border-radius: 12px;
+    }
+
+    .info-box {
+        padding: 50px 30px;
+        font-size: 1rem; /* Standard info-box font for denne breakpoint */
+        flex-direction: column;
+        text-align: left;
+    }
+    .insta-link a {
+        font-size: 1.2em; /* Forbliver relativ til info-box font-size */
+    }
+
+    .contact-info-container {
+        max-width: 800px; /* Kan gøres bredere på store skærme */
+        gap: 60px; /* Mere mellemrum på store skærme */
+    }
+}
